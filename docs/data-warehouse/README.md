@@ -95,6 +95,8 @@ WHERE event_ts >= TIMESTAMP '2026-01-01'
 GROUP BY user_id;
 ```
 
+Um evento de 31 de janeiro pode chegar em 1º de fevereiro. Com `PARTITION BY DATE(event_ts)`, ele fica na partição de 31 de janeiro (UTC). Com particionamento diário por data de ingestão, ele entra na partição de 1º de fevereiro, e a leitura das partições de janeiro deixa esse evento de fora.
+
 ### Comparativo rápido de cloud DWs
 
 | Plataforma | Força | Atenção |
